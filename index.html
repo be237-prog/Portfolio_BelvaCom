@@ -285,7 +285,7 @@ section[id]{scroll-margin-top:calc(72px + var(--cd-h));}
 .proj-card:hover .proj-more::after{transform:translateX(4px);}
 .pm{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:40px;background:rgba(26,26,46,.72);backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s;}
 .pm.open{opacity:1;visibility:visible;}
-.pm-box{position:relative;width:min(1100px,100%);max-height:calc(100vh - 80px);background:var(--white);border-radius:8px;overflow:hidden;display:grid;grid-template-columns:1.15fr 1fr;box-shadow:0 30px 80px rgba(0,0,0,.35);transform:translateY(24px) scale(.98);transition:transform .4s ease;}
+.pm-box{position:relative;width:min(1100px,100%);max-height:calc(100vh - 80px);background:var(--white);border-radius:8px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);box-shadow:0 30px 80px rgba(0,0,0,.35);transform:translateY(24px) scale(.98);transition:transform .4s ease;}
 .pm.open .pm-box{transform:none;}
 .pm-media{background:var(--paper);display:flex;align-items:center;justify-content:center;min-height:0;}
 .pm-media img{width:100%;height:100%;max-height:calc(100vh - 80px);object-fit:contain;display:block;}
@@ -302,9 +302,48 @@ section[id]{scroll-margin-top:calc(72px + var(--cd-h));}
 .pm-close{position:absolute;top:14px;right:14px;z-index:2;width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:var(--ink);font-size:20px;line-height:1;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.15);transition:background .25s,color .25s,transform .25s;}
 .pm-close:hover{background:var(--terra);color:#fff;transform:rotate(90deg);}
 body.pm-lock{overflow:hidden;}
+/* Projet vedette + vidéo */
+.proj-featured{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);}
+.proj-featured .proj-img-wrap{aspect-ratio:16/9;}
+.proj-featured .proj-body{display:flex;flex-direction:column;justify-content:center;padding:36px 40px;}
+.proj-featured .proj-title{font-size:1.45rem;}
+.proj-play{position:absolute;left:16px;bottom:16px;z-index:2;display:inline-flex;align-items:center;gap:10px;padding:8px 16px 8px 8px;background:rgba(255,255,255,.94);border-radius:100px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;color:var(--ink);box-shadow:0 6px 20px rgba(0,0,0,.15);}
+.proj-play i{width:28px;height:28px;border-radius:50%;background:var(--terra);color:#fff;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:10px;padding-left:2px;}
+.pm-media{flex-direction:column;align-items:stretch;}
+.pm-stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;background:var(--paper);}
+.pm-stage img,.pm-stage video{width:100%;height:100%;max-height:calc(100vh - 80px);object-fit:contain;display:block;background:#000;}
+.pm-stage img{background:transparent;}
+.pm-gal{background:var(--off);border-top:1px solid var(--border);padding:12px 14px;}
+.pm-gal-lbl{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--terra);font-weight:500;margin-bottom:10px;}
+.pm-thumbs{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin;}
+.pm-thumbs button{flex:0 0 auto;width:78px;height:52px;padding:0;border:2px solid transparent;border-radius:4px;overflow:hidden;cursor:pointer;background:var(--paper);position:relative;opacity:.65;transition:opacity .2s,border-color .2s;}
+.pm-thumbs button:hover{opacity:1;}
+.pm-thumbs button.on{border-color:var(--terra);opacity:1;}
+.pm-thumbs img{width:100%;height:100%;object-fit:cover;display:block;}
+.pm-thumbs .vid::after{content:'▶';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;background:rgba(26,26,46,.35);}
+.pm-has-gal .pm-stage img,.pm-has-gal .pm-stage video{max-height:calc(100vh - 80px - 104px);}
+.pm-details h4{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:400;color:var(--ink);margin:22px 0 8px;}
+.pm-details h4:first-child{margin-top:0;}
+.pm-details p{font-size:14px;line-height:1.85;color:var(--ink2);}
+.pm-details strong{color:var(--ink);font-weight:500;}
+.pm-steps{list-style:none;display:flex;flex-direction:column;gap:8px;}
+.pm-steps li{display:flex;gap:14px;font-size:14px;line-height:1.6;color:var(--ink2);padding:10px 14px;background:var(--off);border-left:2px solid var(--terra);border-radius:2px;}
+.pm-steps b{flex:0 0 62px;font-weight:500;color:var(--terra);font-variant-numeric:tabular-nums;}
+.pm-desc+.pm-details{margin-bottom:26px;}
+.pm-box.wide{width:min(1240px,100%);height:calc(100vh - 80px);grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr);}
+.pm-stage.is-video{background:#14141f;}
+.pm-stage video{background:transparent;}
+.pm-media{min-width:0;}
+@media(max-width:900px){
+  .proj-featured{grid-template-columns:minmax(0,1fr);}
+  .proj-featured .proj-body{padding:24px;}
+  .pm-box,.pm-box.wide{display:block;height:100%;max-height:none;}
+  .pm-stage img,.pm-stage video,.pm-has-gal .pm-stage img,.pm-has-gal .pm-stage video{height:auto;}
+  .pm-stage img,.pm-stage video,.pm-has-gal .pm-stage img,.pm-has-gal .pm-stage video{max-height:55vh;}
+}
 @media(max-width:900px){
   .pm{padding:0;align-items:stretch;}
-  .pm-box{grid-template-columns:1fr;grid-template-rows:auto 1fr;max-height:100vh;border-radius:0;overflow-y:auto;}
+  .pm-box{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;max-height:100vh;border-radius:0;overflow-y:auto;}
   .pm-media img{max-height:55vh;}
   .pm-body{padding:28px 24px 32px;overflow:visible;}
 }
@@ -445,9 +484,9 @@ body.pm-lock{overflow:hidden;}
       <p class="impact-desc">En communication, community management et design, en France et au Cameroun.</p>
     </div>
     <div class="impact-item reveal d3">
-      <div class="impact-num"><span data-impact="10">0</span></div>
+      <div class="impact-num"><span data-impact="11">0</span></div>
       <p class="impact-lbl">Projets créatifs</p>
-      <p class="impact-desc">Campagnes, branding, contenus social media et UX, à découvrir plus bas.</p>
+      <p class="impact-desc">Campagnes, branding, vidéo, contenus social media et UX, à découvrir plus bas.</p>
     </div>
   </div>
 </section>
@@ -644,8 +683,54 @@ body.pm-lock{overflow:hidden;}
     <button class="proj-filter" onclick="filterProj('ux',this)">UX / App</button>
     <button class="proj-filter" onclick="filterProj('campagne',this)">Campagne</button>
     <button class="proj-filter" onclick="filterProj('content',this)">Content</button>
+    <button class="proj-filter" onclick="filterProj('video',this)">Vidéo</button>
   </div>
   <div class="proj-grid" id="projGrid">
+    <div class="proj-card proj-featured reveal" data-cat="branding campagne video">
+      <div class="proj-img-wrap">
+        <img src="fruvia/poster.jpg" alt="Fruvia — bouteille de jus d'orange et slogan « le fruit de vos beaux moments »">
+        <span class="proj-play"><i>▶</i> Spot vidéo · 30 s</span>
+        <div class="proj-overlay"><span class="proj-overlay-tag">Branding · Vidéo</span></div>
+      </div>
+      <div class="proj-body">
+        <p class="proj-cat">Projet personnel · Branding · Spot vidéo</p>
+        <h3 class="proj-title">Fruvia — Création de marque &amp; spot publicitaire 30 s</h3>
+        <p class="proj-desc">Création de A à Z d'une marque fictive de jus de fruits : nom, identité visuelle, packaging pour 4 saveurs, puis lancement avec un spot de 30 secondes en motion design et 3D. Un projet personnel mené seule, de la stratégie à la post-production.</p>
+        <div class="proj-tags"><span class="proj-tag">Stratégie de marque</span><span class="proj-tag">Direction artistique</span><span class="proj-tag">Blender 3D</span><span class="proj-tag">Motion design</span><span class="proj-tag">IA générative</span><span class="proj-tag">Montage vidéo</span><span class="proj-tag">Canva</span></div>
+      </div>
+      <ul class="proj-gallery" hidden>
+        <li data-video="fruvia/spot-fruvia.mp4" data-poster="fruvia/poster.jpg" data-label="Le spot — 30 s"></li>
+        <li data-img="fruvia/identite.jpg" data-label="Identité visuelle"></li>
+        <li data-img="fruvia/gamme.jpg" data-label="La gamme : 4 saveurs"></li>
+        <li data-img="fruvia/bouteille.jpg" data-label="La bouteille"></li>
+        <li data-img="fruvia/etiquette-orange.jpg" data-label="Étiquette Orange"></li>
+        <li data-img="fruvia/etiquette-mangue.jpg" data-label="Étiquette Mangue"></li>
+        <li data-img="fruvia/etiquette-ananas.jpg" data-label="Étiquette Ananas"></li>
+        <li data-img="fruvia/etiquette-fruits-rouges.jpg" data-label="Étiquette Fruits rouges"></li>
+        <li data-img="fruvia/spot-matin.jpg" data-label="Spot : le matin"></li>
+        <li data-img="fruvia/spot-partage.jpg" data-label="Spot : le partage"></li>
+        <li data-img="fruvia/coulisses-3d.jpg" data-label="Coulisses : bouteille 3D"></li>
+        <li data-img="fruvia/coulisses-motion.jpg" data-label="Coulisses : motion design"></li>
+        <li data-img="fruvia/coulisses-flat.jpg" data-label="Coulisses : illustration flat"></li>
+        <li data-img="fruvia/coulisses-typo.jpg" data-label="Coulisses : typographie animée"></li>
+      </ul>
+      <div class="proj-details" hidden>
+        <h4>Le défi</h4>
+        <p>Imaginer de A à Z une marque de jus de fruits fictive, puis la lancer avec un spot publicitaire de 30 secondes : nom et identité (logo, couleurs, typographie, ton), packaging pour 4 saveurs, et spot vidéo.</p>
+        <h4>L'idée</h4>
+        <p>« Le premier verre du matin, c'est souvent le premier moment qu'on partage. » D'où la signature <strong>Fruvia — le fruit de vos beaux moments</strong>. Un ton solaire, chaleureux et familial, pour les familles et les jeunes actifs de 25 à 45 ans.</p>
+        <h4>Le packaging</h4>
+        <p>Une étiquette crème commune et une couleur par saveur (orange, mangue, ananas, fruits rouges) : la gamme se reconnaît d'un coup d'œil.</p>
+        <h4>Le spot en 3 temps</h4>
+        <ul class="pm-steps">
+          <li><b>0–9 s</b><span><strong>Le matin</strong> : soleil, fruits, couleurs des 4 saveurs</span></li>
+          <li><b>9–25 s</b><span><strong>Le partage</strong> : le verre, la famille, on trinque</span></li>
+          <li><b>25–30 s</b><span><strong>La signature</strong> : la bouteille, le logo, le slogan</span></li>
+        </ul>
+        <h4>Dans les coulisses</h4>
+        <p>Un spot 100 % fait maison : bouteilles modélisées en 3D, fruits illustrés en style flat, typographie animée aux couleurs de la marque, montage rythmé avec voix off et sound design. Trois pistes testées avant le choix final : images réelles, images IA, motion design.</p>
+      </div>
+    </div>
     <div class="proj-card reveal" data-cat="social campagne">
       <div class="proj-img-wrap">
         <img src="projet1.png" alt="Belva Délice — Post réseaux sociaux">
@@ -856,12 +941,19 @@ body.pm-lock{overflow:hidden;}
 <div class="pm" id="pm" role="dialog" aria-modal="true" aria-labelledby="pmTitle" aria-hidden="true">
   <div class="pm-box">
     <button class="pm-close" type="button" id="pmClose" aria-label="Fermer">×</button>
-    <div class="pm-media"><img id="pmImg" src="" alt=""></div>
+    <div class="pm-media">
+      <div class="pm-stage" id="pmStage"></div>
+      <div class="pm-gal" id="pmGal" hidden>
+        <p class="pm-gal-lbl" id="pmGalLbl"></p>
+        <div class="pm-thumbs" id="pmThumbs"></div>
+      </div>
+    </div>
     <div class="pm-body">
       <div class="pm-count" id="pmCount"></div>
       <p class="pm-cat" id="pmCat"></p>
       <h3 class="pm-title" id="pmTitle"></h3>
       <p class="pm-desc" id="pmDesc"></p>
+      <div class="pm-details" id="pmDetails" hidden></div>
       <div class="pm-tags" id="pmTags"></div>
       <div class="pm-nav">
         <button type="button" id="pmPrev">← Précédent</button>
@@ -949,9 +1041,41 @@ document.querySelectorAll('[data-impact]').forEach(el=>{
     card.addEventListener('click',()=>open(card));
     card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open(card);}});
   });
+  const stage=$('pmStage'),box=pm.querySelector('.pm-box');
+  function stopMedia(){stage.querySelectorAll('video').forEach(v=>v.pause());}
+  function show(item,alt){
+    stopMedia();stage.innerHTML='';stage.classList.toggle('is-video',!!item.video);
+    if(item.video){
+      const v=document.createElement('video');
+      v.src=item.video;v.poster=item.poster||'';v.controls=true;v.playsInline=true;v.preload='metadata';
+      v.setAttribute('aria-label',item.label||alt);
+      stage.appendChild(v);
+    }else{
+      const i=document.createElement('img');i.src=item.img;i.alt=item.label||alt;stage.appendChild(i);
+    }
+    $('pmGalLbl').textContent=item.label||'';
+  }
   function fill(){
-    const c=list[idx],img=c.querySelector('img');
-    $('pmImg').src=img.getAttribute('src');$('pmImg').alt=img.alt;
+    const c=list[idx],img=c.querySelector('.proj-img-wrap img');
+    const gal=[...c.querySelectorAll('.proj-gallery li')].map(li=>({video:li.dataset.video,poster:li.dataset.poster,img:li.dataset.img,label:li.dataset.label}));
+    const thumbs=$('pmThumbs');thumbs.innerHTML='';
+    box.classList.toggle('wide',gal.length>0);
+    pm.classList.toggle('pm-has-gal',gal.length>1);
+    $('pmGal').hidden=gal.length<2;
+    if(gal.length){
+      gal.forEach((g,k)=>{
+        const b=document.createElement('button');b.type='button';b.className=g.video?'vid':'';
+        b.setAttribute('aria-label',g.label||('Média '+(k+1)));
+        const t=document.createElement('img');t.src=g.video?g.poster:g.img;t.alt='';b.appendChild(t);
+        b.addEventListener('click',()=>{thumbs.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');show(g,img.alt);});
+        b.addEventListener('mouseenter',()=>document.body.classList.add('hov'));
+        b.addEventListener('mouseleave',()=>document.body.classList.remove('hov'));
+        thumbs.appendChild(b);
+      });
+      thumbs.firstChild.classList.add('on');show(gal[0],img.alt);
+    }else show({img:img.getAttribute('src')},img.alt);
+    const det=c.querySelector('.proj-details');
+    $('pmDetails').hidden=!det;$('pmDetails').innerHTML=det?det.innerHTML:'';
     $('pmCount').textContent=String(idx+1).padStart(2,'0')+' / '+String(list.length).padStart(2,'0');
     $('pmCat').textContent=c.querySelector('.proj-cat').textContent;
     $('pmTitle').textContent=c.querySelector('.proj-title').textContent;
@@ -967,10 +1091,11 @@ document.querySelectorAll('[data-impact]').forEach(el=>{
     $('pmClose').focus();
   }
   function close(){
+    stopMedia();
     pm.classList.remove('open');pm.setAttribute('aria-hidden','true');document.body.classList.remove('pm-lock');
     if(lastFocus)lastFocus.focus({preventScroll:true});
   }
-  const go=d=>{idx=(idx+d+list.length)%list.length;fill();};
+  const go=d=>{idx=(idx+d+list.length)%list.length;fill();pm.querySelector('.pm-body').scrollTop=0;box.scrollTop=0;};
   $('pmClose').addEventListener('click',close);
   $('pmPrev').addEventListener('click',()=>go(-1));
   $('pmNext').addEventListener('click',()=>go(1));
@@ -978,6 +1103,7 @@ document.querySelectorAll('[data-impact]').forEach(el=>{
   document.addEventListener('keydown',e=>{
     if(!pm.classList.contains('open'))return;
     if(e.key==='Escape')close();
+    else if(e.target.tagName==='VIDEO')return;
     else if(e.key==='ArrowRight')go(1);
     else if(e.key==='ArrowLeft')go(-1);
   });
