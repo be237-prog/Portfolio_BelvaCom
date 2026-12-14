@@ -234,16 +234,140 @@ footer{padding:32px 60px;border-top:1px solid var(--border);display:flex;justify
   .section-intro{flex-direction:column;gap:16px;}.s-right{text-align:left;}
 }
 @media(max-width:560px){.skills-layout,.certs-grid{grid-template-columns:1fr;}}
+/* ===== Bandeau compte à rebours ===== */
+:root{--cd-h:0px;}
+.countdown{position:fixed;top:0;left:0;right:0;z-index:300;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;gap:16px;padding:9px 60px;font-size:12.5px;letter-spacing:.04em;transition:transform .4s ease;}
+.countdown[hidden]{display:none;}
+.countdown.is-hidden{transform:translateY(-100%);}
+.cd-text{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px 10px;text-align:center;line-height:1.4;}
+.cd-time{font-variant-numeric:tabular-nums;background:var(--terra);color:#fff;padding:3px 10px;border-radius:100px;font-weight:500;letter-spacing:.06em;white-space:nowrap;}
+.cd-cta{color:var(--terra-pale);text-decoration:none;border-bottom:1px solid rgba(247,224,241,.5);font-weight:500;white-space:nowrap;transition:color .25s,border-color .25s;}
+.cd-cta:hover{color:#fff;border-color:#fff;}
+.cd-close{position:absolute;right:20px;top:50%;transform:translateY(-50%);background:none;border:0;color:rgba(255,255,255,.55);font-family:'Jost',sans-serif;font-size:11px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;padding:4px;transition:color .25s;}
+.cd-close:hover{color:#fff;}
+nav{top:var(--cd-h);transition:box-shadow .3s,top .4s ease;}
+.hero{padding-top:calc(110px + var(--cd-h));}
+section[id]{scroll-margin-top:calc(72px + var(--cd-h));}
+/* ===== Numéros de section éditoriaux ===== */
+.s-num{font-size:5.5rem;font-style:italic;opacity:.28;letter-spacing:-.02em;}
+/* ===== Section Impact ===== */
+.section-dark{background:var(--ink);color:#fff;position:relative;overflow:hidden;}
+.section-dark::before{content:'';position:absolute;top:-120px;right:-120px;width:480px;height:480px;background:radial-gradient(circle,rgba(200,95,160,.22) 0%,transparent 65%);pointer-events:none;}
+.section-dark .s-num{color:var(--terra-light);opacity:.45;}
+.section-dark .s-label{color:var(--terra-light);}
+.section-dark .s-title{color:#fff;}
+.section-dark .s-rule{background:linear-gradient(90deg,rgba(255,255,255,.18),transparent);}
+.section-dark .s-right{color:rgba(255,255,255,.6);}
+.impact-grid{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(255,255,255,.14);position:relative;}
+.impact-item{padding:40px 28px 8px 0;}
+.impact-item+.impact-item{padding-left:28px;border-left:1px solid rgba(255,255,255,.14);}
+.impact-num{font-family:'Playfair Display',serif;font-size:clamp(2.6rem,4.6vw,4.2rem);font-weight:300;line-height:1;color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap;}
+.impact-num em{font-style:italic;color:var(--terra-light);}
+.impact-lbl{margin-top:16px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--terra-light);font-weight:500;}
+.impact-desc{margin-top:10px;font-size:13.5px;line-height:1.7;color:rgba(255,255,255,.65);max-width:240px;}
+@media(max-width:900px){
+  .countdown{padding:8px 64px 8px 16px;font-size:11.5px;}
+  .cd-close{right:10px;}
+  .impact-grid{grid-template-columns:1fr 1fr;}
+  .impact-item{padding:32px 16px 24px 0;}
+  .impact-item+.impact-item{padding-left:0;border-left:0;}
+  .impact-item:nth-child(even){padding-left:16px;border-left:1px solid rgba(255,255,255,.14);}
+  .impact-item:nth-child(n+3){border-top:1px solid rgba(255,255,255,.14);}
+  .s-num{font-size:4rem;}
+}
+@media(max-width:560px){.cd-long{display:none;}}
+@media(min-width:561px){.cd-short{display:none;}}
+/* ===== Fenêtre projet ===== */
+.proj-card{cursor:pointer;}
+.proj-card:focus-visible{outline:2px solid var(--terra);outline-offset:4px;}
+.proj-more{display:inline-flex;align-items:center;gap:6px;margin-top:14px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--terra);font-weight:500;}
+.proj-more::after{content:'→';transition:transform .25s;}
+.proj-card:hover .proj-more::after{transform:translateX(4px);}
+.pm{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:40px;background:rgba(26,26,46,.72);backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s;}
+.pm.open{opacity:1;visibility:visible;}
+.pm-box{position:relative;width:min(1100px,100%);max-height:calc(100vh - 80px);background:var(--white);border-radius:8px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);box-shadow:0 30px 80px rgba(0,0,0,.35);transform:translateY(24px) scale(.98);transition:transform .4s ease;}
+.pm.open .pm-box{transform:none;}
+.pm-media{background:var(--paper);display:flex;align-items:center;justify-content:center;min-height:0;}
+.pm-media img{width:100%;height:100%;max-height:calc(100vh - 80px);object-fit:contain;display:block;}
+.pm-body{padding:48px 44px;overflow-y:auto;display:flex;flex-direction:column;}
+.pm-count{font-family:'Playfair Display',serif;font-style:italic;font-size:2.6rem;color:var(--terra);opacity:.3;line-height:1;margin-bottom:18px;}
+.pm-cat{font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--terra);font-weight:500;margin-bottom:10px;}
+.pm-title{font-family:'Playfair Display',serif;font-size:clamp(1.5rem,2.4vw,2.1rem);font-weight:400;line-height:1.2;margin-bottom:22px;}
+.pm-desc{font-size:14.5px;line-height:1.9;color:var(--ink2);margin-bottom:26px;}
+.pm-tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:32px;}
+.pm-tags span{font-size:11.5px;padding:5px 13px;background:var(--terra-pale);border-radius:100px;color:var(--terra);font-weight:500;}
+.pm-nav{margin-top:auto;display:flex;gap:10px;padding-top:24px;border-top:1px solid var(--border);}
+.pm-nav button{flex:1;padding:12px 16px;background:var(--off);border:1px solid var(--border);border-radius:2px;font-family:'Jost',sans-serif;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2);cursor:pointer;transition:all .25s;}
+.pm-nav button:hover{background:var(--terra-pale);border-color:var(--terra);color:var(--terra);}
+.pm-close{position:absolute;top:14px;right:14px;z-index:2;width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:var(--ink);font-size:20px;line-height:1;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.15);transition:background .25s,color .25s,transform .25s;}
+.pm-close:hover{background:var(--terra);color:#fff;transform:rotate(90deg);}
+body.pm-lock{overflow:hidden;}
+/* Projet vedette + vidéo */
+.proj-featured{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);}
+.proj-featured .proj-img-wrap{aspect-ratio:16/9;}
+.proj-featured .proj-body{display:flex;flex-direction:column;justify-content:center;padding:36px 40px;}
+.proj-featured .proj-title{font-size:1.45rem;}
+.proj-play{position:absolute;left:16px;bottom:16px;z-index:2;display:inline-flex;align-items:center;gap:10px;padding:8px 16px 8px 8px;background:rgba(255,255,255,.94);border-radius:100px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;color:var(--ink);box-shadow:0 6px 20px rgba(0,0,0,.15);}
+.proj-play i{width:28px;height:28px;border-radius:50%;background:var(--terra);color:#fff;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:10px;padding-left:2px;}
+.pm-media{flex-direction:column;align-items:stretch;}
+.pm-stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;background:var(--paper);}
+.pm-stage img,.pm-stage video{width:100%;height:100%;max-height:calc(100vh - 80px);object-fit:contain;display:block;background:#000;}
+.pm-stage img{background:transparent;}
+.pm-gal{background:var(--off);border-top:1px solid var(--border);padding:12px 14px;}
+.pm-gal-lbl{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--terra);font-weight:500;margin-bottom:10px;}
+.pm-thumbs{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin;}
+.pm-thumbs button{flex:0 0 auto;width:78px;height:52px;padding:0;border:2px solid transparent;border-radius:4px;overflow:hidden;cursor:pointer;background:var(--paper);position:relative;opacity:.65;transition:opacity .2s,border-color .2s;}
+.pm-thumbs button:hover{opacity:1;}
+.pm-thumbs button.on{border-color:var(--terra);opacity:1;}
+.pm-thumbs img{width:100%;height:100%;object-fit:cover;display:block;}
+.pm-thumbs .vid::after{content:'▶';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;background:rgba(26,26,46,.35);}
+.pm-has-gal .pm-stage img,.pm-has-gal .pm-stage video{max-height:calc(100vh - 80px - 104px);}
+.pm-details h4{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:400;color:var(--ink);margin:22px 0 8px;}
+.pm-details h4:first-child{margin-top:0;}
+.pm-details p{font-size:14px;line-height:1.85;color:var(--ink2);}
+.pm-details strong{color:var(--ink);font-weight:500;}
+.pm-steps{list-style:none;display:flex;flex-direction:column;gap:8px;}
+.pm-steps li{display:flex;gap:14px;font-size:14px;line-height:1.6;color:var(--ink2);padding:10px 14px;background:var(--off);border-left:2px solid var(--terra);border-radius:2px;}
+.pm-steps b{flex:0 0 62px;font-weight:500;color:var(--terra);font-variant-numeric:tabular-nums;}
+.pm-desc+.pm-details{margin-bottom:26px;}
+.pm-box.wide{width:min(1240px,100%);height:calc(100vh - 80px);grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr);}
+.pm-stage.is-video{background:#14141f;}
+.pm-stage video{background:transparent;}
+.pm-media{min-width:0;}
+@media(max-width:900px){
+  .proj-featured{grid-template-columns:minmax(0,1fr);}
+  .proj-featured .proj-body{padding:24px;}
+  .pm-box,.pm-box.wide{display:block;height:100%;max-height:none;}
+  .pm-stage img,.pm-stage video,.pm-has-gal .pm-stage img,.pm-has-gal .pm-stage video{height:auto;}
+  .pm-stage img,.pm-stage video,.pm-has-gal .pm-stage img,.pm-has-gal .pm-stage video{max-height:55vh;}
+}
+@media(max-width:900px){
+  .pm{padding:0;align-items:stretch;}
+  .pm-box{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;max-height:100vh;border-radius:0;overflow-y:auto;}
+  .pm-media img{max-height:55vh;}
+  .pm-body{padding:28px 24px 32px;overflow:visible;}
+}
 ::-webkit-scrollbar{width:4px;}::-webkit-scrollbar-track{background:var(--white);}::-webkit-scrollbar-thumb{background:var(--terra-pale);border-radius:4px;}::-webkit-scrollbar-thumb:hover{background:var(--terra);}
 </style>
 </head>
 <body>
 <div id="cur"></div>
 <div id="cur-ring"></div>
+<div class="countdown" id="countdown" data-deadline="2026-12-27T23:59:59+01:00" role="region" aria-label="Date limite pour signer mon contrat d'alternance" hidden>
+  <p class="cd-text">
+    <span>Il me reste</span>
+    <span class="cd-time" id="cdTime">— j — h — min — s</span>
+    <span class="cd-long">pour signer mon contrat d'alternance.</span>
+    <span class="cd-short">pour signer mon alternance</span>
+    <a class="cd-cta" href="#contact">Me contacter →</a>
+  </p>
+  <button class="cd-close" type="button" id="cdClose" aria-label="Fermer le bandeau"><span class="cd-long">Fermer </span>×</button>
+</div>
 <nav id="nav">
   <a class="nav-logo" href="#">B.T</a>
   <ul class="nav-links">
     <li><a href="#about">Profil</a></li>
+    <li><a href="#impact">Impact</a></li>
     <li><a href="#exp">Expériences</a></li>
     <li><a href="#skills">Compétences</a></li>
     <li><a href="#formation">Formation</a></li>
@@ -255,7 +379,7 @@ footer{padding:32px 60px;border-top:1px solid var(--border);display:flex;justify
 <section class="hero" id="hero">
   <div class="hbg1"></div><div class="hbg2"></div><div class="hero-vline"></div>
   <div class="hero-left">
-    <div class="hero-badge"><span></span>Disponible · Alternance dès septembre 2026</div>
+    <div class="hero-badge"><span></span>Disponible dès maintenant · Alternance 24 mois</div>
     <h1 class="hero-name">Belva<em>Tegantchouang</em></h1>
     <p class="hero-sub">Communication Digitale · Influence · IA</p>
     <div class="hero-divider"></div>
@@ -281,7 +405,7 @@ footer{padding:32px 60px;border-top:1px solid var(--border);display:flex;justify
       <div class="hc-contacts">
         <a class="cline" href="mailto:belva.tegantchouang@ynov.com"><span class="cico">✉</span>belva.tegantchouang@ynov.com</a>
         <a class="cline" href="tel:+33667788286"><span class="cico">☎</span>+33 6 67 78 82 86</a>
-        <a class="cline" href="https://linkedin.com/in/belva-tegantchouang" target="_blank"><span class="cico" style="font-size:10px;font-weight:600;">in</span>LinkedIn Belva Tegantchouang</a>
+        <a class="cline" href="https://www.linkedin.com/in/belva-tegantchouang-0b314732a/" target="_blank"><span class="cico" style="font-size:10px;font-weight:600;">in</span>LinkedIn Belva Tegantchouang</a>
       </div>
     </div>
   </div>
@@ -334,10 +458,42 @@ footer{padding:32px 60px;border-top:1px solid var(--border);display:flex;justify
     </div>
   </div>
 </section>
-<section class="section" id="exp">
+<section class="section section-dark" id="impact">
   <div class="section-intro reveal">
     <div class="sil">
       <div class="s-num">02</div>
+      <div><p class="s-label">Impact</p><h2 class="s-title">En quelques chiffres</h2></div>
+      <div class="s-rule"></div>
+    </div>
+    <p class="s-right">Des résultats concrets, du contenu à la communauté</p>
+  </div>
+  <div class="impact-grid">
+    <div class="impact-item reveal">
+      <div class="impact-num"><span data-impact="24770">0</span></div>
+      <p class="impact-lbl">Impressions LinkedIn</p>
+      <p class="impact-desc">Générées en organique par 2 publications pour CamerTech Europe.</p>
+    </div>
+    <div class="impact-item reveal d1">
+      <div class="impact-num"><span data-impact="369">0</span></div>
+      <p class="impact-lbl">Likes</p>
+      <p class="impact-desc">Sur ces 2 posts, avec 8 republications.</p>
+    </div>
+    <div class="impact-item reveal d2">
+      <div class="impact-num"><span data-impact="4">0</span><em>+</em></div>
+      <p class="impact-lbl">Ans d'expérience</p>
+      <p class="impact-desc">En communication, community management et design, en France et au Cameroun.</p>
+    </div>
+    <div class="impact-item reveal d3">
+      <div class="impact-num"><span data-impact="12">0</span></div>
+      <p class="impact-lbl">Projets créatifs</p>
+      <p class="impact-desc">Campagnes, influence, branding, vidéo, contenus social media et UX, à découvrir plus bas.</p>
+    </div>
+  </div>
+</section>
+<section class="section" id="exp">
+  <div class="section-intro reveal">
+    <div class="sil">
+      <div class="s-num">03</div>
       <div><p class="s-label">Parcours</p><h2 class="s-title">Expériences professionnelles</h2></div>
       <div class="s-rule"></div>
     </div>
@@ -393,7 +549,7 @@ footer{padding:32px 60px;border-top:1px solid var(--border);display:flex;justify
 <section class="section section-alt" id="skills">
   <div class="section-intro reveal">
     <div class="sil">
-      <div class="s-num">03</div>
+      <div class="s-num">04</div>
       <div><p class="s-label">Savoir-faire</p><h2 class="s-title">Compétences</h2></div>
       <div class="s-rule"></div>
     </div>
@@ -440,7 +596,7 @@ footer{padding:32px 60px;border-top:1px solid var(--border);display:flex;justify
 <section class="section" id="formation">
   <div class="section-intro reveal">
     <div class="sil">
-      <div class="s-num">04</div>
+      <div class="s-num">05</div>
       <div><p class="s-label">Formation</p><h2 class="s-title">Parcours académique</h2></div>
       <div class="s-rule"></div>
     </div>
@@ -514,7 +670,7 @@ footer{padding:32px 60px;border-top:1px solid var(--border);display:flex;justify
 <section class="section projects-section" id="projets">
   <div class="section-intro reveal">
     <div class="sil">
-      <div class="s-num">05</div>
+      <div class="s-num">06</div>
       <div><p class="s-label">Créations</p><h2 class="s-title">Mes projets</h2></div>
       <div class="s-rule"></div>
     </div>
@@ -527,8 +683,91 @@ footer{padding:32px 60px;border-top:1px solid var(--border);display:flex;justify
     <button class="proj-filter" onclick="filterProj('ux',this)">UX / App</button>
     <button class="proj-filter" onclick="filterProj('campagne',this)">Campagne</button>
     <button class="proj-filter" onclick="filterProj('content',this)">Content</button>
+    <button class="proj-filter" onclick="filterProj('influence',this)">Influence</button>
+    <button class="proj-filter" onclick="filterProj('video',this)">Vidéo</button>
   </div>
   <div class="proj-grid" id="projGrid">
+    <div class="proj-card proj-featured reveal" data-cat="branding campagne video">
+      <div class="proj-img-wrap">
+        <img src="fruvia/poster.jpg" alt="Fruvia — bouteille de jus d'orange et slogan « le fruit de vos beaux moments »">
+        <span class="proj-play"><i>▶</i> Spot vidéo · 30 s</span>
+        <div class="proj-overlay"><span class="proj-overlay-tag">Branding · Vidéo</span></div>
+      </div>
+      <div class="proj-body">
+        <p class="proj-cat">Projet personnel · Branding · Spot vidéo</p>
+        <h3 class="proj-title">Fruvia — Création de marque &amp; spot publicitaire 30 s</h3>
+        <p class="proj-desc">Création de A à Z d'une marque fictive de jus de fruits : nom, identité visuelle, packaging pour 4 saveurs, puis lancement avec un spot de 30 secondes en motion design et 3D. Un projet personnel mené seule, de la stratégie à la post-production.</p>
+        <div class="proj-tags"><span class="proj-tag">Stratégie de marque</span><span class="proj-tag">Direction artistique</span><span class="proj-tag">Blender 3D</span><span class="proj-tag">Motion design</span><span class="proj-tag">IA générative</span><span class="proj-tag">Montage vidéo</span><span class="proj-tag">Canva</span></div>
+      </div>
+      <ul class="proj-gallery" hidden>
+        <li data-video="fruvia/spot-fruvia.mp4" data-poster="fruvia/poster.jpg" data-label="Le spot — 30 s"></li>
+        <li data-img="fruvia/identite.jpg" data-label="Identité visuelle"></li>
+        <li data-img="fruvia/gamme.jpg" data-label="La gamme : 4 saveurs"></li>
+        <li data-img="fruvia/bouteille.jpg" data-label="La bouteille"></li>
+        <li data-img="fruvia/etiquette-orange.jpg" data-label="Étiquette Orange"></li>
+        <li data-img="fruvia/etiquette-mangue.jpg" data-label="Étiquette Mangue"></li>
+        <li data-img="fruvia/etiquette-ananas.jpg" data-label="Étiquette Ananas"></li>
+        <li data-img="fruvia/etiquette-fruits-rouges.jpg" data-label="Étiquette Fruits rouges"></li>
+        <li data-img="fruvia/spot-matin.jpg" data-label="Spot : le matin"></li>
+        <li data-img="fruvia/spot-partage.jpg" data-label="Spot : le partage"></li>
+        <li data-img="fruvia/coulisses-3d.jpg" data-label="Coulisses : bouteille 3D"></li>
+        <li data-img="fruvia/coulisses-motion.jpg" data-label="Coulisses : motion design"></li>
+        <li data-img="fruvia/coulisses-flat.jpg" data-label="Coulisses : illustration flat"></li>
+        <li data-img="fruvia/coulisses-typo.jpg" data-label="Coulisses : typographie animée"></li>
+      </ul>
+      <div class="proj-details" hidden>
+        <h4>Le défi</h4>
+        <p>Imaginer de A à Z une marque de jus de fruits fictive, puis la lancer avec un spot publicitaire de 30 secondes : nom et identité (logo, couleurs, typographie, ton), packaging pour 4 saveurs, et spot vidéo.</p>
+        <h4>L'idée</h4>
+        <p>« Le premier verre du matin, c'est souvent le premier moment qu'on partage. » D'où la signature <strong>Fruvia — le fruit de vos beaux moments</strong>. Un ton solaire, chaleureux et familial, pour les familles et les jeunes actifs de 25 à 45 ans.</p>
+        <h4>Le packaging</h4>
+        <p>Une étiquette crème commune et une couleur par saveur (orange, mangue, ananas, fruits rouges) : la gamme se reconnaît d'un coup d'œil.</p>
+        <h4>Le spot en 3 temps</h4>
+        <ul class="pm-steps">
+          <li><b>0–9 s</b><span><strong>Le matin</strong> : soleil, fruits, couleurs des 4 saveurs</span></li>
+          <li><b>9–25 s</b><span><strong>Le partage</strong> : le verre, la famille, on trinque</span></li>
+          <li><b>25–30 s</b><span><strong>La signature</strong> : la bouteille, le logo, le slogan</span></li>
+        </ul>
+        <h4>Dans les coulisses</h4>
+        <p>Un spot 100 % fait maison : bouteilles modélisées en 3D, fruits illustrés en style flat, typographie animée aux couleurs de la marque, montage rythmé avec voix off et sound design. Trois pistes testées avant le choix final : images réelles, images IA, motion design.</p>
+      </div>
+    </div>
+    <div class="proj-card reveal" data-cat="branding campagne influence">
+      <div class="proj-img-wrap">
+        <img src="dairva/atelier.jpg" alt="Maison Dairva — sac Dairva 01 en cuir cognac entouré d'outils de maroquinier">
+        <div class="proj-overlay"><span class="proj-overlay-tag">Influence · Branding</span></div>
+      </div>
+      <div class="proj-body">
+        <p class="proj-cat">Projet personnel · Marketing d'influence · IA</p>
+        <h3 class="proj-title">Maison Dairva — Campagne d'influence hybride « Fait main, dit vrai »</h3>
+        <p class="proj-desc">Création d'une maison de maroquinerie lyonnaise fictive et de la campagne de lancement de son premier sac, le Dairva 01 : 5 créatrices mode portent le vrai sac, l'IA imagine les décors, et chaque contenu dit clairement ce qui est fait main et ce qui est fait par l'IA.</p>
+        <div class="proj-tags"><span class="proj-tag">Stratégie d'influence</span><span class="proj-tag">IA générative</span><span class="proj-tag">Branding</span><span class="proj-tag">Charte éthique</span><span class="proj-tag">Brief créatif</span><span class="proj-tag">KPI</span></div>
+      </div>
+      <ul class="proj-gallery" hidden>
+        <li data-img="dairva/flyer.jpg" data-label="Flyer d'ouverture"></li>
+        <li data-img="dairva/logo.jpg" data-label="Logo Maison Dairva"></li>
+        <li data-img="dairva/sac-porte.jpg" data-label="Univers visuel : le sac porté"></li>
+        <li data-img="dairva/atelier.jpg" data-label="Univers visuel : l'atelier"></li>
+        <li data-img="dairva/teasing-decor.jpg" data-label="Teasing : décor imaginé par IA, sac réel"></li>
+        <li data-img="dairva/rapport-couverture.jpg" data-label="Le dossier de campagne"></li>
+      </ul>
+      <div class="proj-details" hidden>
+        <h4>Le contexte</h4>
+        <p>Maison Dairva est une petite maison lyonnaise de maroquinerie artisanale, imaginée de A à Z : nom, logo monogramme, univers visuel. Elle lance son premier sac, <strong>le Dairva 01</strong>, en trois coloris (Cognac, Ébène, Sable), proposé à <strong>50 € en prix de lancement</strong>, avec un budget serré et une première série à écouler.</p>
+        <h4>L'insight</h4>
+        <p>« Les marques de mode me montrent des photos parfaites que je ne crois plus. Je veux voir le sac porté dans la vraie vie. » D'où le concept <strong>« Fait main, dit vrai »</strong> : la transparence devient un signe de qualité, comme une étiquette de maroquinerie.</p>
+        <h4>Le dispositif en 3 temps</h4>
+        <ul class="pm-steps">
+          <li><b>Sem. 1</b><span><strong>Teasing</strong> : le vrai sac photographié puis intégré dans des décors imaginés par IA, mention visible</span></li>
+          <li><b>Sem. 2–4</b><span><strong>Lancement</strong> : 5 créatrices lyonnaises (3 000 à 20 000 abonnées) portent le sac 10 jours et donnent leur avis réel</span></li>
+          <li><b>Sem. 5–6</b><span><strong>Amplification</strong> : tournage à l'atelier, live avec la fondatrice, marché de créateurs, carrousel « fait main vs IA »</span></li>
+        </ul>
+        <h4>Humain + IA, avec des règles</h4>
+        <p>L'IA crée les décors et décline les formats ; les créatrices portent le sac, choisissent leur ton et leur montage. Interdit à l'IA : mannequin virtuel, sac modifié, faux avis, clonage de voix ou d'image. Une <strong>charte de transparence en 7 engagements</strong>, alignée sur la loi Influenceurs et l'AI Act européen, est annexée au contrat de chaque créatrice.</p>
+        <h4>Objectifs et pilotage</h4>
+        <p>Sur 6 semaines : <strong>40 000 comptes</strong> touchés, <strong>6 %</strong> d'engagement minimum, <strong>1 000</strong> nouveaux abonnés, <strong>85 %</strong> de commentaires positifs ou neutres sur la transparence, pour un budget de <strong>1 900 €</strong>. Le livrable comprend aussi une grille de sélection des créatrices notée sur 100 et un tableau de mesure qui suit à la fois la performance et la confiance.</p>
+      </div>
+    </div>
     <div class="proj-card reveal" data-cat="social campagne">
       <div class="proj-img-wrap">
         <img src="projet1.png" alt="Belva Délice — Post réseaux sociaux">
@@ -641,7 +880,7 @@ footer{padding:32px 60px;border-top:1px solid var(--border);display:flex;justify
         <div class="proj-tags"><span class="proj-tag">Canva</span><span class="proj-tag">Community Management</span><span class="proj-tag">Beauté</span><span class="proj-tag">Afrique</span></div>
       </div>
     </div>
-    <div class="proj-card reveal d1" data-cat="campagne branding">
+    <div class="proj-card reveal d1" data-cat="campagne branding influence">
       <div class="proj-img-wrap">
         <img src="projet5.png" alt="Milka — Moodboard stratégie d'influence">
         <div class="proj-overlay"><span class="proj-overlay-tag">Stratégie d'influence</span></div>
@@ -682,7 +921,7 @@ footer{padding:32px 60px;border-top:1px solid var(--border);display:flex;justify
 <section class="section download-section" id="docs">
   <div class="section-intro reveal">
     <div class="sil">
-      <div class="s-num">06</div>
+      <div class="s-num">07</div>
       <div><p class="s-label">Documents</p><h2 class="s-title">Télécharger mes fichiers</h2></div>
       <div class="s-rule"></div>
     </div>
@@ -713,7 +952,7 @@ footer{padding:32px 60px;border-top:1px solid var(--border);display:flex;justify
 <section class="section contact-section section-alt" id="contact">
   <div class="section-intro reveal" style="justify-content:center;">
     <div class="sil" style="justify-content:center;">
-      <div class="s-num">07</div>
+      <div class="s-num">08</div>
       <div><p class="s-label">Contact</p><h2 class="s-title">Travaillons ensemble</h2></div>
     </div>
   </div>
@@ -731,11 +970,35 @@ footer{padding:32px 60px;border-top:1px solid var(--border);display:flex;justify
     <div class="avail-title">Mes disponibilités</div>
     <div class="avail-rows">
       <div class="avail-row"><div class="avail-ico">📅</div><span><strong>Dès maintenant</strong> — Alternance rythmée 1 semaine à l'école / 2 semaines en entreprise</span></div>
-      <div class="avail-row"><div class="avail-ico">🚀</div><span>À partir de <strong>Maintenant</strong> </span></div>
+      <div class="avail-row"><div class="avail-ico">🚀</div><span>Contrat d'alternance de <strong>24 mois</strong>, signature idéalement avant le <strong>27 décembre 2026</strong></span></div>
       <div class="avail-row"><div class="avail-ico">📍</div><span>Zone géographique : <strong>Mobile dans toute la France</strong></span></div>
     </div>
   </div>
 </section>
+<div class="pm" id="pm" role="dialog" aria-modal="true" aria-labelledby="pmTitle" aria-hidden="true">
+  <div class="pm-box">
+    <button class="pm-close" type="button" id="pmClose" aria-label="Fermer">×</button>
+    <div class="pm-media">
+      <div class="pm-stage" id="pmStage"></div>
+      <div class="pm-gal" id="pmGal" hidden>
+        <p class="pm-gal-lbl" id="pmGalLbl"></p>
+        <div class="pm-thumbs" id="pmThumbs"></div>
+      </div>
+    </div>
+    <div class="pm-body">
+      <div class="pm-count" id="pmCount"></div>
+      <p class="pm-cat" id="pmCat"></p>
+      <h3 class="pm-title" id="pmTitle"></h3>
+      <p class="pm-desc" id="pmDesc"></p>
+      <div class="pm-details" id="pmDetails" hidden></div>
+      <div class="pm-tags" id="pmTags"></div>
+      <div class="pm-nav">
+        <button type="button" id="pmPrev">← Précédent</button>
+        <button type="button" id="pmNext">Suivant →</button>
+      </div>
+    </div>
+  </div>
+</div>
 <footer>
   <span class="footer-logo">Belva Tegantchouang</span>
   <span class="footer-copy">Mastère 1 Transformation Digitale &amp; IA en Communication d'Influence · Ynov · © 2026</span>
@@ -786,6 +1049,134 @@ document.querySelectorAll('[data-count]').forEach(el=>{
   },{threshold:.5});
   co.observe(el);
 });
+/* Compteurs de la section Impact (format français : 24 770) */
+const fmt=n=>n.toLocaleString('fr-FR').replace(/ | /g,' ');
+document.querySelectorAll('[data-impact]').forEach(el=>{
+  const io=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(!e.isIntersecting)return;
+      const target=+el.dataset.impact;let start=0;const dur=1600;
+      const step=ts=>{if(!start)start=ts;const p=Math.min((ts-start)/dur,1);const ease=1-Math.pow(1-p,3);el.textContent=fmt(Math.round(ease*target));if(p<1)requestAnimationFrame(step);};
+      requestAnimationFrame(step);io.unobserve(el);
+    });
+  },{threshold:.4});
+  io.observe(el);
+});
+/* Fenêtre de présentation des projets */
+(function(){
+  const pm=document.getElementById('pm');
+  const $=id=>document.getElementById(id);
+  const cards=[...document.querySelectorAll('.proj-card')];
+  let list=[],idx=0,lastFocus=null;
+  cards.forEach(card=>{
+    card.setAttribute('tabindex','0');
+    card.setAttribute('role','button');
+    const more=document.createElement('span');
+    more.className='proj-more';more.textContent='Voir le projet';
+    card.querySelector('.proj-body').appendChild(more);
+    card.setAttribute('aria-label','Voir le projet : '+card.querySelector('.proj-title').textContent.trim());
+    card.addEventListener('click',()=>open(card));
+    card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open(card);}});
+  });
+  const stage=$('pmStage'),box=pm.querySelector('.pm-box');
+  function stopMedia(){stage.querySelectorAll('video').forEach(v=>v.pause());}
+  function show(item,alt){
+    stopMedia();stage.innerHTML='';stage.classList.toggle('is-video',!!item.video);
+    if(item.video){
+      const v=document.createElement('video');
+      v.src=item.video;v.poster=item.poster||'';v.controls=true;v.playsInline=true;v.preload='metadata';
+      v.setAttribute('aria-label',item.label||alt);
+      stage.appendChild(v);
+    }else{
+      const i=document.createElement('img');i.src=item.img;i.alt=item.label||alt;stage.appendChild(i);
+    }
+    $('pmGalLbl').textContent=item.label||'';
+  }
+  function fill(){
+    const c=list[idx],img=c.querySelector('.proj-img-wrap img');
+    const gal=[...c.querySelectorAll('.proj-gallery li')].map(li=>({video:li.dataset.video,poster:li.dataset.poster,img:li.dataset.img,label:li.dataset.label}));
+    const thumbs=$('pmThumbs');thumbs.innerHTML='';
+    box.classList.toggle('wide',gal.length>0);
+    pm.classList.toggle('pm-has-gal',gal.length>1);
+    $('pmGal').hidden=gal.length<2;
+    if(gal.length){
+      gal.forEach((g,k)=>{
+        const b=document.createElement('button');b.type='button';b.className=g.video?'vid':'';
+        b.setAttribute('aria-label',g.label||('Média '+(k+1)));
+        const t=document.createElement('img');t.src=g.video?g.poster:g.img;t.alt='';b.appendChild(t);
+        b.addEventListener('click',()=>{thumbs.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');show(g,img.alt);});
+        b.addEventListener('mouseenter',()=>document.body.classList.add('hov'));
+        b.addEventListener('mouseleave',()=>document.body.classList.remove('hov'));
+        thumbs.appendChild(b);
+      });
+      thumbs.firstChild.classList.add('on');show(gal[0],img.alt);
+    }else show({img:img.getAttribute('src')},img.alt);
+    const det=c.querySelector('.proj-details');
+    $('pmDetails').hidden=!det;$('pmDetails').innerHTML=det?det.innerHTML:'';
+    $('pmCount').textContent=String(idx+1).padStart(2,'0')+' / '+String(list.length).padStart(2,'0');
+    $('pmCat').textContent=c.querySelector('.proj-cat').textContent;
+    $('pmTitle').textContent=c.querySelector('.proj-title').textContent;
+    $('pmDesc').textContent=c.querySelector('.proj-desc').textContent.replace(/\s+/g,' ').trim();
+    $('pmTags').innerHTML='';
+    c.querySelectorAll('.proj-tag').forEach(t=>{const s=document.createElement('span');s.textContent=t.textContent;$('pmTags').appendChild(s);});
+    const multi=list.length>1;$('pmPrev').style.display=$('pmNext').style.display=multi?'':'none';
+  }
+  function open(card){
+    list=cards.filter(c=>!c.classList.contains('hidden'));
+    idx=list.indexOf(card);lastFocus=card;fill();
+    pm.classList.add('open');pm.setAttribute('aria-hidden','false');document.body.classList.add('pm-lock');
+    $('pmClose').focus();
+  }
+  function close(){
+    stopMedia();
+    pm.classList.remove('open');pm.setAttribute('aria-hidden','true');document.body.classList.remove('pm-lock');
+    if(lastFocus)lastFocus.focus({preventScroll:true});
+  }
+  const go=d=>{idx=(idx+d+list.length)%list.length;fill();pm.querySelector('.pm-body').scrollTop=0;box.scrollTop=0;};
+  $('pmClose').addEventListener('click',close);
+  $('pmPrev').addEventListener('click',()=>go(-1));
+  $('pmNext').addEventListener('click',()=>go(1));
+  pm.addEventListener('click',e=>{if(e.target===pm)close();});
+  document.addEventListener('keydown',e=>{
+    if(!pm.classList.contains('open'))return;
+    if(e.key==='Escape')close();
+    else if(e.target.tagName==='VIDEO')return;
+    else if(e.key==='ArrowRight')go(1);
+    else if(e.key==='ArrowLeft')go(-1);
+  });
+  pm.querySelectorAll('button').forEach(el=>{
+    el.addEventListener('mouseenter',()=>document.body.classList.add('hov'));
+    el.addEventListener('mouseleave',()=>document.body.classList.remove('hov'));
+  });
+})();
+/* Bandeau compte à rebours */
+(function(){
+  const bar=document.getElementById('countdown'),out=document.getElementById('cdTime');
+  if(!bar)return;
+  const deadline=new Date(bar.dataset.deadline).getTime();
+  const root=document.documentElement;
+  let closed=false;
+  try{closed=sessionStorage.getItem('cdClosed')==='1';}catch(e){}
+  if(closed||Date.now()>=deadline)return;
+  const setH=()=>root.style.setProperty('--cd-h',bar.classList.contains('is-hidden')?'0px':bar.offsetHeight+'px');
+  const pad=n=>String(n).padStart(2,'0');
+  let timer;
+  const tick=()=>{
+    const diff=deadline-Date.now();
+    if(diff<=0){hide();return;}
+    const s=Math.floor(diff/1000),d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),sec=s%60;
+    out.textContent=`${d} j ${pad(h)} h ${pad(m)} min ${pad(sec)} s`;
+  };
+  const hide=()=>{clearInterval(timer);bar.classList.add('is-hidden');setH();};
+  bar.hidden=false;tick();setH();
+  timer=setInterval(tick,1000);
+  window.addEventListener('resize',setH);
+  document.getElementById('cdClose').addEventListener('click',()=>{try{sessionStorage.setItem('cdClosed','1');}catch(e){}hide();});
+  bar.querySelectorAll('a,button').forEach(el=>{
+    el.addEventListener('mouseenter',()=>document.body.classList.add('hov'));
+    el.addEventListener('mouseleave',()=>document.body.classList.remove('hov'));
+  });
+})();
 </script>
 </body>
 </html>
